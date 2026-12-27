@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "com.carouselremix/carouselremix-mcp",
+  "description": "Remote MCP server for generating brand-locked 4:5 (1080x1350) Instagram carousels and LinkedIn Document PDFs from text, URLs, PDFs, YouTube videos, and 51 native visual formats.",
+  "status": "active",
+  "repository": {
+    "url": "https://github.com/dk017/carouselremix-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://carouselremix.com/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional for public discovery tools. Pass 'Bearer srx_...' Studio token for authenticated deck generation.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
