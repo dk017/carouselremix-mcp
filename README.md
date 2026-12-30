@@ -8,7 +8,7 @@ Official Remote **Model Context Protocol (MCP)** server for [**CarouselRemix**](
 
 - **Remote MCP Endpoint:** `https://carouselremix.com/api/mcp`
 - **Transport:** Streamable HTTP (`JSON-RPC 2.0`)
-- **Public Discovery:** Zero authentication required for read/discovery tools (`list_archetypes`, `list_templates`, `list_niche_ideas`, `list_repurpose_tools`).
+- **Public Discovery:** Zero authentication required for read/discovery tools (`get_public_catalog`, `list_niche_ideas`).
 - **Authenticated Generation:** Scoped Studio Bearer Token (`srx_...`) for creating Brand-Kit-locked carousels, repurposing PDFs/URLs/YouTube/notes, and scheduling decks.
 
 ---
@@ -79,18 +79,17 @@ curl -s https://carouselremix.com/api/mcp \
 
 ---
 
-## Available MCP Tools
+## Available MCP Tools (7 Live Tools)
 
 | Tool Name | Auth | Description |
 |---|---|---|
-| `list_archetypes` | Public | Browse all 51 Instagram-native 4:5 visual slide formats and use cases |
-| `list_templates` | Public | Discover 54 remixable starter carousel templates across creator & business niches |
-| `list_niche_ideas` | Public | Search 108 live swipeable carousel blueprints across 18 industries |
-| `list_repurpose_tools` | Public | Inspect all 8 repurposing pipelines (PDF, URL, YouTube, Newsletter, Podcast, LinkedIn, X, Notes) & tier limits |
-| `list_brand_kits` | Bearer | Fetch your saved Brand Kits (colors, fonts, `@handle`, tone, banned words) |
-| `repurpose_to_carousel` | Bearer | Generate a complete 4:5 carousel deck from raw text, webpage URL, YouTube link, or newsletter |
-| `list_projects` | Bearer | List your saved carousel decks with direct Editor and no-login `/share` review links |
-| `schedule_project` | Bearer | Assign a carousel project to a target day on your Weekly Content Calendar |
+| `get_public_catalog` | Public | Browse all 51 Instagram-native 4:5 visual archetypes, 8 repurpose tools, pricing, tier limits, and 18 niche directories |
+| `list_niche_ideas` | Public | Search 108 live swipeable carousel blueprints & hook frameworks across 18 industries |
+| `list_brand_kits` | Bearer | Fetch your saved Brand Kits (colors, fonts, `@handle`, tone, banned words, locked persona references) |
+| `list_projects` | Bearer | List your saved carousel decks with approval status, direct Editor URL, no-login `/share` review link, and schedule |
+| `generate_carousel_from_topic` | Bearer | Generate a complete brand-locked 4:5 carousel deck from a topic prompt and visual archetype (2 credits) |
+| `repurpose_to_carousel` | Bearer | Convert a public webpage URL, YouTube link, LinkedIn post, X thread, newsletter, or pasted notes into a brand-locked 4:5 carousel (2 credits) |
+| `schedule_project` | Bearer | Assign or unassign a saved carousel project on your Weekly Content Calendar and update `publishStatus` |
 
 ---
 
