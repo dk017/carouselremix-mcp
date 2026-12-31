@@ -1,13 +1,13 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
   "name": "com.carouselremix/carouselremix-mcp",
-  "description": "Remote MCP server for generating brand-locked 4:5 (1080x1350) Instagram carousels and LinkedIn Document PDFs from text, URLs, PDFs, YouTube videos, and 51 native visual formats.",
+  "description": "Remote MCP v2 server for generating, headlessly rendering (4:5 IG/LinkedIn PDF & 9:16 TikTok), and pushing brand-locked carousels to Postiz, PostBridge, n8n webhooks, and OpenClaw agents.",
   "status": "active",
   "repository": {
     "url": "https://github.com/dk017/carouselremix-mcp",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "2.0.0",
   "remotes": [
     {
       "type": "streamable-http",
