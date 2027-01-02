@@ -71,20 +71,23 @@ Example MCP JSON config (OpenClaw, Claude Desktop, Claude Code, Cursor, Windsurf
 ### 4. Built-In MCP Resources (Read-Only)
 
 - `carouselremix://llms.txt` (`text/plain`) — concise capability and endpoint overview.
-- `carouselremix://catalog.json` (`application/json`) — live catalog of 51 archetypes, 8 repurpose tools, pricing, tier limits, and 18 niches.
+- `carouselremix://catalog.json` (`application/json`) — live catalog of 54 archetypes, 8 repurpose tools, pricing, tier limits, and 18 niches.
+- `GET https://carouselremix.com/api/health` — live database, headless renderer, and MCP status probe.
+- `GET https://carouselremix.com/api/n8n-templates/{id}?download=1` — zero-login public download for 3 ready-to-import n8n JSON workflows.
 
 ---
 
 ## Plan Tiers, Credits & Access
 
-| Plan | Price | Credits | Brand Kits & Seats | Remote MCP Writes & Render API |
+| Plan | Price | Credits | Brand Kits | Remote MCP Writes & Render API |
 | --- | --- | --- | --- | --- |
-| **Free Sandbox** | `$0` | `6 starter credits` (~3 decks) | 1 Brand Kit · 1 seat | Public discovery + account reads only (`402` on writes) |
-| **Pro** (`pro_monthly` / `pro_annual`) | `$49/mo` (`$490/yr`, `$41/mo` equiv) | `300 cr/mo` (1x rollover up to 600) | 3 Brand Kits · 1 seat | Included · watermark-free · Postiz/PostBridge/n8n push |
-| **Agency** (`agency_monthly` / `agency_annual`) | `$99/mo` (`$990/yr`, `$83/mo` equiv) | `650 cr/mo` (1x rollover up to 1,300) | 15 Brand Kits · 3 seats | Included · unbranded `/portal/[token]` · 5-brand batch |
-| **White-Label Studio** (by inquiry) | `$199/mo` (`$1,990/yr`, `$166/mo` equiv) | `1,400 cr/mo` (1x rollover up to 2,800) | Unlimited · 5 seats | Included · unbranded `/portal/[token]` · 15-brand batch |
+| **Free Sandbox** | `$0` | `6 starter credits` (~3 decks) | 1 Brand Kit | Watermarked sandbox testing enabled (`6 calls/hr`) across all 9 MCP tools, `/api/v1/render` & `push-webhook` |
+| **Creator** (`solo_monthly` / `solo_annual`) | `$19/mo` (`$190/yr`, `$16/mo` equiv) | `60 cr/mo` (1x rollover up to 120) | 1 Brand Kit | Visual Studio only (watermark-free; `402` on API/MCP writes) |
+| **Pro** (`pro_monthly` / `pro_annual`) | `$49/mo` (`$490/yr`, `$41/mo` equiv) | `300 cr/mo` (1x rollover up to 600) | 3 Brand Kits | Production · watermark-free · Postiz/PostBridge/n8n push + HMAC webhooks + VAT invoices |
+| **Agency** (`agency_monthly` / `agency_annual`) | `$99/mo` (`$990/yr`, `$83/mo` equiv) | `650 cr/mo` (1x rollover up to 1,300) | 15 Brand Kits | Production · unbranded `/portal/[token]` · 5-brand batch (single-operator workspace) |
+| **White-Label Studio** (by inquiry) | `$199/mo` (`$1,990/yr`, `$166/mo` equiv) | `1,400 cr/mo` (1x rollover up to 2,800) | Unlimited | Production · custom-domain `/portal/[token]` · 15-brand batch |
 
-Active paid subscribers can add non-expiring top-up packs (`$29` for `100` credits). Monthly credits always spend before top-up credits.
+Active paid subscribers can add non-expiring top-up packs (`$29` for `100` credits). Monthly credits always spend before top-up credits. Failed MCP LLM generations automatically refund credits, and outbound webhooks include per-user copyable/rotatable `whsec_...` HMAC-SHA256 `X-CarouselRemix-Signature` (`sha256=...`) headers, automatic 3× retry on transient 5xx failures, and persisted 20-push Delivery Logs inside Studio → Automation.
 
 **Credit costs per action:**
 - `generate_carousel_from_topic`: `2` credits
@@ -102,7 +105,7 @@ Always verify context first (Step 1), create or repurpose with brand locking (St
 ### Step 1 — Discover Formats & Read Account Context
 
 #### 1. `get_public_catalog` (no auth required · read-only)
-Returns all 51 visual archetypes, remixable templates, 8 repurpose converters, pricing, server-enforced tier limits, and 18 niche directories.
+Returns all 54 visual archetypes, remixable templates, 8 repurpose converters, pricing, server-enforced tier limits, and 18 niche directories.
 - **Arguments:** `{}`
 
 #### 2. `list_niche_ideas` (no auth required · read-only)
@@ -126,7 +129,7 @@ Generates a saved 5–10 slide brand-locked carousel from a topic prompt and arc
 - **Arguments:**
   - `topic` (`string`, required): core topic or angle (at least 4 characters).
   - `brandKitId` (`string`, optional): target Brand Kit ID (defaults to the user's default kit).
-  - `archetype` (`string`, optional, default `"editorial-bold"`): any of the 51 archetype IDs from `get_public_catalog` (common defaults: `editorial-bold`, `split-compare`, `checklist-framework`, `myth-vs-fact`, `product-faq-macro`, `apple-notes`, `composed-blocks`).
+  - `archetype` (`string`, optional, default `"editorial-bold"`): any of the 54 archetype IDs from `get_public_catalog` (common defaults: `editorial-bold`, `split-compare`, `checklist-framework`, `myth-vs-fact`, `product-faq-macro`, `apple-notes`, `composed-blocks`).
   - `slideCount` (`integer`, optional, `5–10`, default `7`): capped server-side by plan tier.
   - `customNote` (`string`, optional): tone, chapter focus, or angle guidance (up to 400 chars).
   - `renderAssets` (`boolean`, optional, default `false`): set `true` to immediately render `slideImageUrls[]`, `pdfUrl`, and `portalUrl` in the same call.
@@ -273,7 +276,8 @@ MCP tool responses wrap JSON inside `result.content[0].text` with `isError: true
 | Signal | Meaning | Agent Action |
 | --- | --- | --- |
 | `401` / `"Authentication required"` | Missing, invalid, or revoked Bearer token | Stop and ask the user to generate a new `srx_...` token at `https://carouselremix.com/app?tab=extension` and set `CAROUSELREMIX_API_TOKEN`. |
-| `402` / `PLAN_UPGRADE_REQUIRED` | Account is on Free Sandbox (or subscription inactive) and called a write, render, or push tool | Explain that Remote MCP writes, `/api/v1/render`, and scheduler pushes require Pro (`$49/mo`), Agency (`$99/mo`), or White-Label Studio (`$199/mo`). Link to `https://carouselremix.com/pricing`. |
+| `402` / `PLAN_UPGRADE_REQUIRED` | Account is on Creator (`$19/mo`, Visual Studio only) or subscription inactive and called a write, render, or push tool | Explain that Free Sandbox includes watermarked sandbox testing (`6 calls/hr`), while unwatermarked production MCP writes, `/api/v1/render`, and scheduler pushes require Pro (`$49/mo`), Agency (`$99/mo`), or White-Label Studio (`$199/mo`). Link to `https://carouselremix.com/pricing`. |
+| `429` / `SANDBOX_RATE_LIMITED` | Free Sandbox exceeded `6 calls/hr` test limit | Wait `Retry-After` seconds or upgrade to Pro (`$49/mo`) / Agency (`$99/mo`) for production throughput. |
 | `402` / `INSUFFICIENT_CREDITS` | Not enough credits for generation (2 cr/deck) | Report `available` vs `required` credits and suggest adding a `$29` 100-credit top-up pack inside Studio. |
 | `400` missing destination ID | Postiz Integration ID or PostBridge Account IDs not saved or passed | Direct the user to `https://carouselremix.com/app?tab=extension` → Saved Publishing Destinations, or ask for `postizIntegrationId` / `postBridgeAccountIds` to pass per call. |
 | `400` blocked URL | SSRF guard rejected localhost, private IP, or non-HTTPS destination URL | Ask for a public `https://` endpoint URL. |
