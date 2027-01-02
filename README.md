@@ -62,7 +62,7 @@ Or copy `docs/openclaw-skill/SKILL.md` into `~/.openclaw/skills/carouselremix-vi
 
 | Tool | Auth / Plan | Credits | Purpose |
 | --- | --- | --- | --- |
-| `get_public_catalog` | None | `0` | Returns 51 archetypes, templates, 8 repurpose converters, pricing, tier limits, and 18 niches. |
+| `get_public_catalog` | None | `0` | Returns 54 archetypes, templates, 8 repurpose converters, pricing, tier limits, and 18 niches. |
 | `list_niche_ideas` | None | `0` | Search Instagram carousel hook frameworks across 18 niches. |
 | `list_brand_kits` | Bearer | `0` | Lists saved Brand Kits (colors, handle, DM keyword, persona refs). |
 | `list_projects` | Bearer | `0` | Lists saved carousels with approval status, share URL, and schedule. |
@@ -99,7 +99,7 @@ Or copy `docs/openclaw-skill/SKILL.md` into `~/.openclaw/skills/carouselremix-vi
 | --- | --- | --- | --- |
 | `topic` | `string` | Yes | Core topic or angle (min 4 characters). |
 | `brandKitId` | `string` | No | Brand Kit ID (defaults to user's default kit). |
-| `archetype` | `string` | No | One of 51 slide archetype IDs (default `"editorial-bold"`). |
+| `archetype` | `string` | No | One of 54 slide archetype IDs (default `"editorial-bold"`). |
 | `slideCount` | `integer` | No | `5`–`10` (default `7`, capped by tier). |
 | `customNote` | `string` | No | Optional tone or angle direction (max 400 chars). |
 | `renderAssets` | `boolean` | No | Default `false`. When `true`, renders `slideImageUrls[]`, `pdfUrl`, and `portalUrl` immediately. |
@@ -112,7 +112,7 @@ Or copy `docs/openclaw-skill/SKILL.md` into `~/.openclaw/skills/carouselremix-vi
 | `sourceUrl` | `string` | No | Public URL for `url`, `youtube`, `tweet`, `linkedin`, or `newsletter`. |
 | `rawText` | `string` | No | Pasted post copy, thread, or transcript (recommended for LinkedIn & multi-tweet threads). |
 | `brandKitId` | `string` | No | Brand Kit ID (defaults to user's default kit). |
-| `archetype` | `string` | No | One of 51 slide archetype IDs (defaults to converter best-fit). |
+| `archetype` | `string` | No | One of 54 slide archetype IDs (defaults to converter best-fit). |
 | `slideCount` | `integer` | No | `5`–`10` (default `7`, capped by tier). |
 | `customNote` | `string` | No | Optional angle or focus note (max 300 chars). |
 | `renderAssets` | `boolean` | No | Default `false`. When `true`, renders `slideImageUrls[]`, `pdfUrl`, and `portalUrl` immediately. |
@@ -242,9 +242,9 @@ Setup instructions: `docs/n8n-templates/README.md`.
 
 | Plan | Price | AI Credits | Highlights |
 | --- | --- | --- | --- |
-| **Free Sandbox** | `$0` | `6 starter credits` | 1 Brand Kit · 51 formats · watermarked exports · read-only discovery & account MCP |
+| **Free Sandbox** | `$0` | `6 starter credits` | 1 Brand Kit · 54 formats · watermarked exports · read-only discovery & account MCP |
 | **Pro** | `$49/mo` (`$490/yr`) | `300 cr/mo` (1x rollover up to 600) | 3 Brand Kits · 1 seat · watermark-free · Headless Render API · Remote MCP writes · Postiz/PostBridge/n8n push |
-| **Agency** | `$99/mo` (`$990/yr`) | `650 cr/mo` (1x rollover up to 1,300) | 15 Brand Kits · 3 seats · unbranded `/portal/[token]` approval portal · 5-brand batch · full API & MCP writes |
+| **Agency** | `$99/mo` (`$990/yr`) | `650 cr/mo` (1x rollover up to 1,300) | 15 Brand Kits · single-operator · unbranded PIN-protected `/portal/[token]` approval portal · 5-brand batch · full API & MCP writes |
 
 Need 15+ client brands or custom domains? Email `contact@carouselremix.com` about **White-Label Studio (`$199/mo` · `1,400 cr/mo`)**. Active Pro, Agency, and Studio subscribers can add non-expiring `$29` / `100`-credit top-up packs inside Studio.
 
